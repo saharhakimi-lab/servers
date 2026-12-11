@@ -1120,6 +1120,7 @@ const appRoutingData = {
   dns: {
     title: 'ניתוב שאילתת <code class="mono">DNS</code>',
     port: 'Port 53 (UDP)',
+    image: '12OiJqI2usgv1VQk0Xhg1b7W5pqlFfrB4',
     request: 'QUERY: What is IP for academy.local?',
     routing: 'הבקשה מנותבת לתהליך ה-<code class="mono">DNS Server</code> המאזין בפורט <code class="mono">53</code>. השרת מחפש בטבלת הרשומות הארגונית.',
     response: 'RESPONSE: IP = 192.168.1.30 (A Record)'
@@ -1167,11 +1168,27 @@ function showAppRouting(key, btnEl) {
   const data = appRoutingData[key];
   const box = document.getElementById('appRoutingBox');
 
+  const imageHtml = data.image ? `
+    <div style="position: relative; cursor: pointer; text-align: center; overflow: hidden; border-radius: 12px; border: 2px solid var(--line); margin-bottom: 12px; background: var(--bg);" onclick="openImageModal('https://drive.google.com/thumbnail?id=${data.image}&sz=w1600')">
+      <img 
+        src="https://drive.google.com/thumbnail?id=${data.image}&sz=w1000" 
+        alt="תרשים ניתוב שאילתת DNS" 
+        style="width: 100%; max-height: 280px; object-fit: contain; transition: transform 0.3s ease; display: block; margin: 0 auto;"
+        class="hover:scale-105"
+      >
+      <div style="position: absolute; bottom: 0; inset-x: 0; background: rgba(32,21,15,0.85); color: #FFF; font-size: 0.8rem; padding: 6px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px;">
+        <i data-lucide="zoom-in" class="w-4 h-4"></i> לחץ להגדלת התרשים
+      </div>
+    </div>
+  ` : '';
+
   box.innerHTML = `
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px; border-bottom:2px solid var(--line); padding-bottom:8px;">
       <h3 style="margin:0; font-size:1.05rem; color:var(--red-text);">${data.title}</h3>
       <span class="tag" style="background:var(--red-soft); color:var(--red-text); font-weight:bold; font-size:0.8rem; border:1.5px solid var(--red-edge); padding:2px 8px; border-radius:6px;" dir="ltr">${data.port}</span>
     </div>
+
+    ${imageHtml}
     
     <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-top:8px;">
       <div style="background:var(--bg); padding:10px 12px; border-radius:10px; border-right:4px solid var(--info); border:1.5px solid var(--line);">
@@ -1189,6 +1206,10 @@ function showAppRouting(key, btnEl) {
       <b>איך השרת מנתב?</b> ${data.routing}
     </div>
   `;
+
+  if(window.lucide){
+    lucide.createIcons();
+  }
 }
 
 const coords = {
